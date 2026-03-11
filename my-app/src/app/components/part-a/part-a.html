@@ -1,0 +1,85 @@
+<div class="part-a-container">
+  
+  <!-- Avatar với viền đẹp -->
+  <div class="avatar-wrapper">
+    <img [src]="avatarUrl" 
+         onerror="this.src='https://placehold.co/80x80/EFB0C9/fff?text=🐼'"
+         class="avatar-img">
+    <div class="avatar-ring"></div>
+  </div>
+
+  <!-- Tên store nhỏ -->
+  <div class="store-label">🐼 Panda Store</div>
+
+  <!-- Divider -->
+  <div class="divider"></div>
+
+  <!-- Phần chữ chạy lên xuống -->
+  <div class="marquee-container">
+    <div class="marquee-content">
+      
+      <div class="info-card">
+        <span class="info-icon">🎓</span>
+        <span class="info-label">Student ID</span>
+        <span class="info-value">{{ studentId }}</span>
+      </div>
+
+      <div class="info-card">
+        <span class="info-icon">👩‍🎓</span>
+        <span class="info-label">Name</span>
+        <span class="info-value">{{ studentName }}</span>
+      </div>
+
+      <div class="info-card">
+        <span class="info-icon">🏫</span>
+        <span class="info-label">School</span>
+        <span class="info-value">UEL</span>
+      </div>
+
+      <div class="info-card">
+        <span class="info-icon">📚</span>
+        <span class="info-label">Subject</span>
+        <span class="info-value">Adv. Web Dev</span>
+      </div>
+
+      <div class="info-card">
+        <span class="info-icon">📅</span>
+        <span class="info-label">Year</span>
+        <span class="info-value">2025 – 2026</span>
+      </div>
+
+      <!-- Lặp lại để cuộn mượt -->
+      <div class="info-card">
+        <span class="info-icon">🎓</span>
+        <span class="info-label">Student ID</span>
+        <span class="info-value">{{ studentId }}</span>
+      </div>
+
+      <div class="info-card">
+        <span class="info-icon">👩‍🎓</span>
+        <span class="info-label">Name</span>
+        <span class="info-value">{{ studentName }}</span>
+      </div>
+
+      <div class="info-card">
+        <span class="info-icon">🏫</span>
+        <span class="info-label">School</span>
+        <span class="info-value">UEL</span>
+      </div>
+
+      <div class="info-card">
+        <span class="info-icon">📚</span>
+        <span class="info-label">Subject</span>
+        <span class="info-value">Adv. Web Dev</span>
+      </div>
+
+      <div class="info-card">
+        <span class="info-icon">📅</span>
+        <span class="info-label">Year</span>
+        <span class="info-value">2025 – 2026</span>
+      </div>
+
+    </div>
+  </div>
+
+</div>

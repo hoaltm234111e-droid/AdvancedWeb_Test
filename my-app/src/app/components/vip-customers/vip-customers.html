@@ -1,0 +1,22 @@
+<h3>⭐ VIP Customers</h3>
+
+<div *ngIf="!authService.isEmployee()" class="alert alert-warning">
+  Only employees can view this page.
+</div>
+
+<div *ngIf="authService.isEmployee()">
+  <div class="input-group mb-3" style="max-width:300px">
+    <input type="number" class="form-control" [(ngModel)]="topN" placeholder="Top N customers">
+    <button class="btn btn-warning" (click)="loadVIP()">Load VIP</button>
+  </div>
+  <div class="row">
+    <div class="col-md-3" *ngFor="let c of vipList; let i = index">
+      <div class="card text-center p-3 shadow">
+        <h1>{{ i === 0 ? '🥇' : i === 1 ? '🥈' : '🥉' }}</h1>
+        <h6>{{ c.Name }}</h6>
+        <p class="text-muted">{{ c.Email }}</p>
+        <p class="text-danger fw-bold">Total: ${{ c.TotalPurchase }}</p>
+      </div>
+    </div>
+  </div>
+</div>

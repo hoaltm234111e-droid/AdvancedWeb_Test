@@ -1,0 +1,132 @@
+<!-- Header -->
+<div class="revenue-header">
+  <h3>📊 Revenue Statistics</h3>
+  <p class="text-muted">Only paid orders are counted</p>
+</div>
+
+<!-- Lỗi -->
+<div class="alert-box" *ngIf="errMessage">
+  ⚠️ {{ errMessage }}
+</div>
+
+<!-- Chưa login hoặc không phải employee -->
+<div *ngIf="!authService.isLoggedIn() || !authService.isEmployee()">
+  <div class="no-access-box">
+    <div style="font-size:3.5rem;">🔒</div>
+    <h5>Access Restricted</h5>
+    <p>Only logged-in <strong>Employees</strong> can view revenue statistics.</p>
+    <a routerLink="/login" class="action-btn">Login as Employee</a>
+  </div>
+</div>
+
+<!-- Đã login là employee -->
+<div *ngIf="authService.isLoggedIn() && authService.isEmployee()">
+
+  <!-- Search by year -->
+  <div class="search-card">
+    <label class="fw-semibold mb-2" style="color:#2a6496;">
+      📅 Select Year to Calculate Revenue:
+    </label>
+    <div class="d-flex gap-2 align-items-center flex-wrap">
+      <input type="number" class="year-input"
+             [(ngModel)]="year"
+             placeholder="Enter year (e.g. 2024)"
+             (keyup.enter)="getRevenue()">
+      <button class="action-btn" (click)="getRevenue()">
+        📊 Calculate
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="text-center py-4">
+    <div class="spinner-border" style="color:#A1C9F1;"></div>
+    <p class="text-muted mt-2">Loading...</p>
+  </div>
+
+  <!-- Kết quả -->
+  <div *ngIf="revenueData && !isLoading">
+
+    <!-- Summary cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="summary-card" style="border-left: 4px solid #EFB0C9;">
+          <div class="summary-icon">📅</div>
+          <div class="summary-label">Year</div>
+          <div class="summary-value" style="color:#9b3060;">
+            {{ revenueData.year }}
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="summary-card" style="border-left: 4px solid #A1C9F1;">
+          <div class="summary-icon">📦</div>
+          <div class="summary-label">Paid Orders</div>
+          <div class="summary-value" style="color:#2a6496;">
+            {{ revenueData.orderCount }}
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="summary-card" style="border-left: 4px solid #84d9a0;">
+          <div class="summary-icon">💰</div>
+          <div class="summary-label">Total Revenue</div>
+          <div class="summary-value" style="color:#1a7a40;">
+            ${{ revenueData.totalRevenue }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bảng chi tiết orders -->
+    <div class="table-wrap">
+      <div class="table-title">
+        📋 Paid Orders Detail – {{ revenueData.year }}
+      </div>
+      <table class="table mb-0">
+        <thead class="revenue-thead">
+          <tr>
+            <th>#</th>
+            <th>Order ID</th>
+            <th>Customer ID</th>
+            <th>Order Date</th>
+            <th>Status</th>
+            <th class="text-end">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let o of revenueData.orders; let i = index"
+              class="revenue-row">
+            <td class="text-muted">{{ i + 1 }}</td>
+            <td class="fw-semibold" style="color:#4a4a6a;">{{ o.OrderId }}</td>
+            <td>{{ o.CustomerId }}</td>
+            <td>{{ o.OrderDate }}</td>
+            <td>
+              <span class="status-badge">✅ paid</span>
+            </td>
+            <td class="text-end fw-bold" style="color:#1a7a40;">
+              ${{ o.Total }}
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="total-row">
+            <td colspan="5" class="text-end fw-bold">Grand Total:</td>
+            <td class="text-end fw-bold" style="color:#1a7a40; font-size:1.1rem;">
+              ${{ revenueData.totalRevenue }}
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- Chưa tính -->
+  <div *ngIf="!revenueData && !isLoading && !errMessage"
+       class="text-center py-5 text-muted">
+    <div style="font-size:3rem;">📊</div>
+    <p>Enter a year and click Calculate to view revenue</p>
+  </div>
+
+</div>

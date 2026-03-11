@@ -1,0 +1,77 @@
+<!-- Header -->
+<div class="shopping-header">
+  <h3>🛍️ All Products</h3>
+  <p class="text-muted">Discover our amazing products</p>
+</div>
+
+<!-- Q8: Search by price -->
+<div class="search-bar">
+  <div class="d-flex gap-2 align-items-center flex-wrap">
+    <span class="fw-semibold" style="color:#c2607a;">🔍 Search by max price:</span>
+    <div class="input-group" style="max-width:320px;">
+      <span class="input-group-text" style="background:#F4C2D7; border:none; color:#9b3060;">$</span>
+      <input type="number" class="form-control search-input"
+             placeholder="Enter max price..."
+             [(ngModel)]="searchPrice"
+             (keyup.enter)="searchByPrice()">
+      <button class="btn search-btn" (click)="searchByPrice()">Search</button>
+      <button class="btn reset-btn" (click)="resetSearch()">Reset</button>
+    </div>
+    <!-- Hiển thị số kết quả -->
+    <span class="result-badge" *ngIf="filtered.length > 0">
+      {{ filtered.length }} products found
+    </span>
+  </div>
+</div>
+
+<!-- Lỗi -->
+<p class="text-danger" *ngIf="errMessage">⚠️ {{ errMessage }}</p>
+
+<!-- Q7: Product cards với nice UI -->
+<div class="row g-3 mt-1">
+  <div class="col-xl-3 col-lg-4 col-md-6" *ngFor="let p of filtered">
+    <div class="product-card">
+
+      <!-- Ảnh -->
+      <div class="product-img-wrap">
+        <img src="assets/{{ p.Image }}"
+             onerror="this.src='https://placehold.co/300x200/F8DAE9/c2607a?text=🐼'"
+             class="product-img">
+        <!-- Badge category -->
+        <span class="category-badge">{{ p.CategoryId }}</span>
+      </div>
+
+      <!-- Thông tin -->
+      <div class="product-body">
+        <h6 class="product-name">{{ p.ProductName }}</h6>
+        <small class="product-brand">🏭 {{ p.MadeBy }}</small>
+        <div class="product-price">${{ p.Price }}</div>
+      </div>
+
+      <!-- Footer: Buy button -->
+      <div class="product-footer">
+        <div *ngIf="authService.isLoggedIn(); else loginPrompt">
+          <div class="d-flex gap-2 align-items-center">
+            <input type="number" class="form-control form-control-sm qty-input"
+                   [(ngModel)]="p.qty" min="1" placeholder="Qty">
+            <button class="btn buy-btn flex-grow-1" (click)="addToCart(p)">
+              🛒 Add to Cart
+            </button>
+          </div>
+        </div>
+        <ng-template #loginPrompt>
+          <a [routerLink]="'/login'" class="login-hint">
+            🔐 Login to purchase
+          </a>
+        </ng-template>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Empty state -->
+<div class="empty-state" *ngIf="filtered.length === 0 && !errMessage">
+  <p>😔 No products found. Try a higher price!</p>
+  <button class="btn reset-btn" (click)="resetSearch()">Show All</button>
+</div>

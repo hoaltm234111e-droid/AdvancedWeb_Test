@@ -1,0 +1,73 @@
+<!-- PHẦN B – NAVBAR -->
+<nav class="navbar px-4 d-flex align-items-center justify-content-between"
+     style="background-color: #EFB0C9; height: 56px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+
+  <!-- Brand -->
+  <a class="navbar-brand fw-bold mb-0" style="color:#fff; font-size:1.2rem;">
+    🐼 Panda Store
+  </a>
+
+  <!-- Menu -->
+  <div class="d-flex align-items-stretch h-100">
+
+    <!-- 1. Shopping -->
+    <a [routerLink]="'shopping'"
+       routerLinkActive="menu-active"
+       class="menu-item">
+      🛍️ Shopping
+    </a>
+
+    <!-- 2. Cart dropdown (CSS only) -->
+  <div class="cart-dropdown-wrap d-flex align-items-center">
+    <a class="menu-item">🛒 Cart</a>
+    <ul class="cart-dropdown-menu border-0 shadow-sm"
+        style="background-color:#B9D6F3;">
+      <li><a class="dropdown-item" [routerLink]="'cart'">🛒 Current Cart</a></li>
+      <li><a class="dropdown-item" [routerLink]="'revenue'">📊 Revenue statistics</a></li>
+      <li><a class="dropdown-item" [routerLink]="'vip-customers'">⭐ VIP Customers</a></li>
+    </ul>
+  </div>
+
+    <!-- 3. Welcome X / Login -->
+    <div class="d-flex align-items-center px-3"
+         style="border-left: 1px solid rgba(255,255,255,0.4);">
+
+      <span *ngIf="authService.isLoggedIn()"
+            class="d-flex align-items-center gap-2"
+            style="color:#fff; font-weight:600;">
+        👋 Welcome <strong>{{ authService.getUser()?.data?.Name }}</strong>
+        <button class="btn btn-sm ms-1"
+                style="background:rgba(255,255,255,0.3); color:#fff; border:1px solid #fff;"
+                (click)="logout()">
+          ✕
+        </button>
+      </span>
+
+      <a *ngIf="!authService.isLoggedIn()"
+         [routerLink]="'login'"
+         routerLinkActive="menu-active"
+         class="menu-item">
+        🔐 Login
+      </a>
+
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  LAYOUT CHÍNH: A (trái) + C (phải)             -->
+<!-- ═══════════════════════════════════════════════ -->
+<div class="d-flex" style="min-height: calc(100vh - 60px);">
+
+  <!-- PHẦN A – Student info (cột trái) -->
+  <div class="d-flex flex-column align-items-center py-4 px-2"
+       style="width: 180px; min-width:180px; background-color: #F4C2D7;">
+    <app-part-a></app-part-a>
+  </div>
+
+  <!-- PHẦN C – Nội dung chính (cột phải) -->
+  <div class="flex-grow-1 p-4" style="background-color: #F1E8D9;">
+    <router-outlet></router-outlet>
+  </div>
+
+</div>

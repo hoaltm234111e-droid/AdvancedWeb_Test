@@ -1,0 +1,117 @@
+<!-- Header -->
+<div class="cart-header">
+  <h3>🛒 Current Cart</h3>
+  <p class="text-muted">Manage your selected products</p>
+</div>
+
+<!-- Q9: Chưa login -->
+<div *ngIf="!authService.isLoggedIn()" class="not-login-box">
+  <div class="text-center py-5">
+    <div style="font-size: 4rem;">🔐</div>
+    <h5 class="mt-3" style="color:#9b3060;">Please login to view your cart</h5>
+    <p class="text-muted">You need to be logged in to access cart features</p>
+    <a routerLink="/login" class="btn checkout-btn mt-2">
+      Login Now
+    </a>
+  </div>
+</div>
+
+<!-- Q9 + Q10: Đã login -->
+<div *ngIf="authService.isLoggedIn()">
+
+  <!-- Giỏ có hàng -->
+  <div *ngIf="cart.length > 0; else emptyCart">
+
+    <!-- Bảng giỏ hàng -->
+    <div class="cart-table-wrap">
+      <table class="table mb-0">
+        <thead>
+          <tr class="cart-thead">
+            <th>#</th>
+            <th>Product</th>
+            <th>Unit Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of cart; let i = index" class="cart-row">
+            <!-- STT -->
+            <td class="text-muted">{{ i + 1 }}</td>
+
+            <!-- Tên sản phẩm -->
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <img src="assets/{{ item.Image }}"
+                     onerror="this.src='https://placehold.co/40x40/F8DAE9/c2607a?text=🐼'"
+                     style="width:40px; height:40px; border-radius:8px; object-fit:cover;">
+                <div>
+                  <div class="fw-semibold" style="color:#4a4a6a;">{{ item.ProductName }}</div>
+                  <small class="text-muted">{{ item.MadeBy }}</small>
+                </div>
+              </div>
+            </td>
+
+            <!-- Đơn giá -->
+            <td class="price-cell">${{ item.Price }}</td>
+
+            <!-- Q10: Cập nhật số lượng -->
+            <td>
+              <div class="d-flex align-items-center gap-1">
+                <button class="qty-btn" (click)="updateQty(item.ProductId, item.Quantity - 1)">−</button>
+                <input type="number" class="qty-input"
+                       [(ngModel)]="item.Quantity" min="1"
+                       (change)="updateQty(item.ProductId, item.Quantity)">
+                <button class="qty-btn" (click)="updateQty(item.ProductId, item.Quantity + 1)">+</button>
+              </div>
+            </td>
+
+            <!-- Subtotal -->
+            <td class="subtotal-cell">${{ item.Price * item.Quantity }}</td>
+
+            <!-- Q10: Xoá -->
+            <td>
+              <button class="remove-btn" (click)="removeItem(item.ProductId)">
+                🗑️ Remove
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Tổng tiền + Thanh toán -->
+    <div class="cart-summary">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          <span class="text-muted">Total items: </span>
+          <strong>{{ cart.length }} products</strong>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="total-price">
+            Total: <span>${{ getTotal() }}</span>
+          </div>
+          <!-- Q10: Thanh toán -->
+          <button class="btn checkout-btn" (click)="checkout()">
+            💳 Complete Payment
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Giỏ trống -->
+  <ng-template #emptyCart>
+    <div class="text-center py-5">
+      <div style="font-size: 4rem;">🛒</div>
+      <h5 class="mt-3" style="color:#9b3060;">Your cart is empty!</h5>
+      <p class="text-muted">Go shopping and add some products</p>
+      <a routerLink="/shopping" class="btn checkout-btn mt-2">
+        🛍️ Go Shopping
+      </a>
+    </div>
+  </ng-template>
+
+</div>
